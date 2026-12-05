@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vespera | Curated Luxury & Lifestyle Store</title>
+  <meta name="description" content="Modern boutique e-commerce store with instant WhatsApp ordering." />
+
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Updated!</div>
+
+  <!-- Minimal Announcement Strip -->
+  <div class="top-strip">
+    <span id="topPromoBanner">Complimentary Express Delivery on Orders Above PKR 5,000 • Code: <strong>VIP15</strong></span>
+  </div>
+
+  <!-- Sleek Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span id="brandNameDisplay">VESPERA</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#catalog">Collection</a>
+        <a href="#featured">Best Sellers</a>
+        <a href="#perks">Why Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-pill">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search store..." />
+        </div>
+
+        <button class="icon-btn" id="themeToggle" title="Switch Theme">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+
+        <button class="btn-admin" id="openAdminBtn" title="Store Control Panel">
+          <i class="fas fa-sliders"></i> Admin
+        </button>
+
+        <button class="icon-btn cart-trigger" id="openCartBtn" title="Shopping Bag">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="bag-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Editorial Hero Banner -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-banner">
+        <div class="hero-left">
+          <span class="eyebrow" id="heroBadgeDisplay">CURATED COLLECTION • 2026</span>
+          <h1 class="hero-heading" id="heroTitleDisplay">Refined Essentials for Modern Living.</h1>
+          <p class="hero-desc" id="heroSubDisplay">
+            Thoughtfully designed timepieces, studio acoustics, and everyday carry — crafted with precision and delivered nationwide.
+          </p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-dark">Shop Now <i class="fas fa-arrow-right"></i></a>
+            <button class="btn btn-ghost" id="heroCartBtn">View Bag</button>
+          </div>
+        </div>
+
+        <!-- Compact Balanced Product Showcase Card -->
+        <div class="hero-right">
+          <div class="showcase-card">
+            <div class="showcase-img-box">
+              <img id="heroImgDisplay" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Signature Item" />
+            </div>
+            <div class="showcase-meta">
+              <span class="meta-label">Editor's Pick</span>
+              <strong>Signature Minimalist Series</strong>
+              <small>In Stock • Fast Dispatch</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section class="catalog-section" id="catalog">
+    <div class="container">
+      <div class="catalog-header">
+        <div>
+          <span class="eyebrow">THE BOUTIQUE</span>
+          <h2 class="section-title" id="featured">Curated <span class="serif-italic">Selection</span></h2>
+        </div>
+
+        <div class="filter-controls">
+          <div class="cat-tabs" id="catPills">
+            <button class="cat-tab active" data-cat="all">All</button>
+            <button class="cat-tab" data-cat="electronics">Audio & Tech</button>
+            <button class="cat-tab" data-cat="watches">Watches</button>
+            <button class="cat-tab" data-cat="fashion">Bags & Style</button>
+          </div>
+
+          <select class="sort-dropdown" id="sortSelect">
+            <option value="default">Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Cards Grid -->
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Clean Brand Guarantees Strip -->
+  <section class="perks-section" id="perks">
+    <div class="container perks-grid">
+      <div class="perk-card">
+        <i class="fas fa-box-open"></i>
+        <h4>Premium Packaging</h4>
+        <p>Every order arrives in signature protective gift-ready packaging.</p>
+      </div>
+      <div class="perk-card">
+        <i class="fab fa-whatsapp"></i>
+        <h4>1-Click WhatsApp Order</h4>
+        <p>Instant digital receipt and live order confirmation on WhatsApp.</p>
+      </div>
+      <div class="perk-card">
+        <i class="fas fa-rotate"></i>
+        <h4>7-Day Hassle-Free Return</h4>
+        <p>Easy size or product exchange guarantee across all cities.</p>
+      </div>
+      <div class="perk-card">
+        <i class="fas fa-hand-holding-dollar"></i>
+        <h4>Cash on Delivery</h4>
+        <p>Inspect your parcel at your doorstep before paying.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>Shopping Bag</h3>
+      <button class="icon-btn" id="closeCartBtn"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="cart-items" id="cartItemsContainer"></div>
+
+    <div class="drawer-foot">
+      <div class="coupon-row">
+        <input type="text" id="couponInput" placeholder="Promo code (e.g. VIP15)" />
+        <button class="btn btn-ghost btn-sm" id="applyCouponBtn">Apply</button>
+      </div>
+      <div class="sum-row"><span>Subtotal</span><strong id="subTotalText">PKR 0</strong></div>
+      <div class="sum-row"><span>Discount</span><strong id="discountText" class="green-text">- PKR 0</strong></div>
+      <div class="sum-row total-row"><span>Total</span><span id="finalTotalText">PKR 0</span></div>
+      <button class="btn btn-dark btn-full" id="proceedCheckoutBtn">
+        <i class="fab fa-whatsapp"></i> Checkout via WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickViewModal">
+    <div class="modal-box">
+      <button class="close-btn" id="closeQuickView"><i class="fas fa-times"></i></button>
+      <div id="quickViewBody"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-box">
+      <button class="close-btn" id="closeCheckout"><i class="fas fa-times"></i></button>
+      <h2 class="modal-title">Shipping Information</h2>
+      <p class="modal-sub">Enter your delivery details to generate your WhatsApp order receipt.</p>
+      <form id="checkoutForm">
+        <div class="field"><label>Full Name</label><input type="text" id="custName" placeholder="Your full name" required /></div>
+        <div class="field"><label>Mobile / WhatsApp Number</label><input type="tel" id="custPhone" placeholder="03XX-XXXXXXX" required /></div>
+        <div class="field"><label>Complete Delivery Address</label><textarea id="custAddress" rows="3" placeholder="House #, Street, Area, City..." required></textarea></div>
+        <button type="submit" class="btn btn-wa btn-full">
+          <i class="fab fa-whatsapp"></i> Confirm Order on WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Store Admin Dashboard Modal -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal-box modal-lg">
+      <button class="close-btn" id="closeAdminBtn"><i class="fas fa-times"></i></button>
+      <h2 class="modal-title"><i class="fas fa-sliders"></i> Store Management</h2>
+      <p class="modal-sub">Add or edit products, update store branding, and manage promo codes.</p>
+
+      <!-- Lock Screen -->
+      <div id="adminLockView">
+        <div class="field">
+          <label>Enter Store PIN (Default: 1234)</label>
+          <input type="password" id="adminPinInput" placeholder="••••" maxlength="8" />
+        </div>
+        <button class="btn btn-dark" id="unlockAdminBtn">Unlock Panel</button>
+        <p id="pinErrorMsg" class="error-text"></p>
+      </div>
+
+      <!-- Unlocked Dashboard -->
+      <div id="adminPanelView" style="display:none;">
+        <div class="admin-tabs">
+          <button class="admin-tab active" data-tab="tabProducts">Products</button>
+          <button class="admin-tab" data-tab="tabBranding">Branding & Banner</button>
+          <button class="admin-tab" data-tab="tabSecurity">Promo & Settings</button>
+        </div>
+
+        <!-- Tab 1: Products -->
+        <div class="admin-pane active" id="tabProducts">
+          <h4 class="pane-heading" id="prodFormHeading">Add New Product</h4>
+          <input type="hidden" id="editProdId" />
+          <div class="grid-2">
+            <div class="field">
+              <label>Product Title</label>
+              <input type="text" id="pNameInput" placeholder="e.g. Minimalist Chronograph" />
+            </div>
+            <div class="field">
+              <label>Category</label>
+              <select id="pCatInput">
+                <option value="electronics">Audio & Tech</option>
+                <option value="watches">Watches</option>
+                <option value="fashion">Bags & Style</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Price (PKR)</label>
+              <input type="number" id="pPriceInput" placeholder="e.g. 7500" />
+            </div>
+            <div class="field">
+              <label>Compare-At Old Price (PKR)</label>
+              <input type="number" id="pOldPriceInput" placeholder="e.g. 9500" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Upload Product Image</label>
+              <input type="file" id="pImgFileInput" accept="image/*" />
+            </div>
+            <div class="field">
+              <label>Or Paste Image URL</label>
+              <input type="url" id="pImgUrlInput" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Short Description</label>
+            <textarea id="pDescInput" rows="2" placeholder="Describe material, battery, or key features..."></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-dark" id="saveProductBtn">Save Product</button>
+            <button class="btn btn-ghost" id="cancelEditBtn" style="display:none;">Cancel</button>
+          </div>
+
+          <h4 class="pane-heading" style="margin-top:24px;">Active Inventory</h4>
+          <div id="adminInventoryList"></div>
+        </div>
+
+        <!-- Tab 2: Branding -->
+        <div class="admin-pane" id="tabBranding">
+          <div class="field"><label>Store Name</label><input type="text" id="setBrandName" /></div>
+          <div class="field"><label>Top Announcement Strip</label><input type="text" id="setTopBanner" /></div>
+          <div class="field"><label>Hero Eyebrow Tag</label><input type="text" id="setHeroBadge" /></div>
+          <div class="field"><label>Hero Headline</label><input type="text" id="setHeroTitle" /></div>
+          <div class="field"><label>Hero Description</label><textarea id="setHeroSub" rows="2"></textarea></div>
+          <div class="field"><label>Change Hero Showcase Image</label><input type="file" id="heroImgFileInput" accept="image/*" /></div>
+          <div class="field"><label>WhatsApp Order Number (e.g. 923001234567)</label><input type="text" id="setWhatsappNum" /></div>
+          <button class="btn btn-dark" id="saveBrandingBtn">Save Branding</button>
+        </div>
+
+        <!-- Tab 3: Promo & Reset -->
+        <div class="admin-pane" id="tabSecurity">
+          <div class="grid-2">
+            <div class="field"><label>Promo Code</label><input type="text" id="setPromoCode" /></div>
+            <div class="field"><label>Discount (%)</label><input type="number" id="setPromoPercent" min="1" max="90" /></div>
+          </div>
+          <button class="btn btn-dark" id="savePromoBtn">Update Promo</button>
+
+          <hr class="divider" />
+
+          <div class="field"><label>New Admin PIN</label><input type="password" id="newAdminPinInput" maxlength="8" /></div>
+          <button class="btn btn-ghost" id="changePinBtn">Change PIN</button>
+
+          <hr class="divider" />
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-ghost" id="exportStoreBtn"><i class="fas fa-download"></i> Export JSON</button>
+            <button class="btn btn-danger" id="resetStoreBtn"><i class="fas fa-rotate-left"></i> Reset Default</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-wrap">
+      <p>&copy; <span id="yearNow"></span> <strong id="footerBrandName">VESPERA</strong>. All Rights Reserved.</p>
+      <p class="footer-note">Crafted for Modern Retail</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
